@@ -95,7 +95,7 @@ def init(self, pcr, config):
     #-read trapping efficiency in case sediment transport module is used
     if self.SedTransFLAG == 1:
         #-read table with the trapping efficiency per reservoir
-        self.TrapEffTab = self.inpath + config.get('SEDIMENT_TRANS', 'TrapEffTab')
+        self.TrapEffTab = self.inpath + config.get('RESERVOIR', 'TrapEffTab')
         self.reservoirTrappEff = pcr.cover(pcr.lookupscalar(self.TrapEffTab, self.ResID), 0)
 
 #-initial conditions reservoirs
