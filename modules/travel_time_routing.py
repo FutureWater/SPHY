@@ -355,6 +355,11 @@ def dynamic(self, pcr):
     #-Estimate channel discharge (m3/s)
     Q_init = pcr.accutraveltimefractionflux(self.FlowDir, self.channelStorage, pcr.max(0.0, flowVelocity_init), self.QFRAC) / self.dT
 
+    #-In case the reservoir or lake module is used
+    if self.ResFLAG or self.LakeFLAG:
+        # Only calculate inflow for lake/reservoir cells
+        Qin = pcr.ifthenelse(self.QFRAC==0, pcr.upstream(self.FlowDir, Q_init * self.dT), 0)
+
     #-Determine flow velocity for first iteration (m/s)
     u_init = pcr.max(flowVelocity_init, 1e-0) / self.dT
 
@@ -369,6 +374,15 @@ def dynamic(self, pcr):
 
     #-Determine flow velocity (m/s), water depth (m) and resulting discharge (m3/s) through iteration
     Q, u, hydraulicRadius = self.travel_time_routing.flow_velocity_iteration(self, pcr, Q_init)
+
+    #-In case the reservoir or lake module is used
+    if self.ResFLAG or self.LakeFLAG:
+        #-Only calculate inflow for lake/reservoir cells
+        Qin = pcr.ifthenelse(self.QFRAC==0, pcr.upstream(self.FlowDir, Q * self.dT), 0)
+        self.StorRES = self.StorRES - self.Qout + Qin
+
+        #-Determine Q out in m3/s and store in reservoir cells of Q map
+        Q = pcr.ifthenelse(self.ResID != 0, self.Qout / (3600 * 24), Q)
 
     #-Determine flow velocity in m/day
     flowVelocity = u * self.dT
@@ -389,4 +403,8 @@ def dynamic(self, pcr):
     if self.mm_rep_FLAG == 1 and self.QTOT_mm_FLAG == 1:
         self.QTOTSubBasinTSS.sample(((Q * 3600 * 24) / pcr.catchmenttotal(pcr.cellarea(), self.FlowDir)) * 1000)
                  
-    return Q, u, hydraulicRadius
+    #-In case the reservoir or lake module is used
+    if self.ResFLAG or self.LakeFLAG:
+        return Q, u, hydraulicRadius, Qin
+    else:
+        return Q, u, hydraulicRadius

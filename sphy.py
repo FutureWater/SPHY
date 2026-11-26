@@ -918,7 +918,7 @@ class sphy(pcrm.DynamicModel):
 		if self.LakeFLAG == 1 or self.ResFLAG == 1:
 			#-read dynamic processes advanced routing
 			if self.travelTimeFLAG == 1:
-				Q, self.flowVelocity, self.hydraulicRadius = self.advanced_routing.dynamic(self, pcr, pcrm, config, self.ETOpenWater, PrecipTot)
+				Q, self.flowVelocity, self.hydraulicRadius = self.advanced_routing.dynamic(self, pcr, pcrm, config, TotR, self.ETOpenWater, PrecipTot)
 			else:
 				Q = self.advanced_routing.dynamic(self, pcr, pcrm, config, TotR, self.ETOpenWater, PrecipTot)
 
