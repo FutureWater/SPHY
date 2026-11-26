@@ -38,7 +38,7 @@ def ponds_init(self, pcr, config, np):
     #-read change in organic matter map and multiply with rootzone OM map
     self.input.input(self, config, pcr, 'ponds', 'CONSERVATION', 'ponds', 0)
     self.pondsID = pcr.cover(self.ponds, 0)
-    self.ponds = pcr.scalar(self.ponds) > 0
+    self.ponds = pcr.cover(pcr.scalar(self.ponds) > 0, 0)
     self.ReInfiltrationFLAG = config.getint('CONSERVATION', 'ReInfiltrationFLAG')
     self.ReInfil_b = config.getfloat('CONSERVATION', 'ReInfil_b')
 
