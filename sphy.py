@@ -421,6 +421,8 @@ class sphy(pcrm.DynamicModel):
 				
 				#-read init processes dynamic wave routing
 				self.travel_time_routing.init(self, pcr, pcrm, config, np)
+			else:
+				self.MorphodynamicsFLAG = 0
 
 		#-read and set routing maps and parameters
 		if self.ResFLAG == 1 or self.LakeFLAG == 1 or self.pondsFLAG:
