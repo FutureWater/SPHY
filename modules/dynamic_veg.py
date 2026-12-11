@@ -103,15 +103,18 @@ def dynamic(self, pcr, pcrm, np, Precip, ETref):
         ndvi = pcr.cover(ndvi, pcr.areaaverage(ndvi, self.clone))
         #-set maximum value to 0.999
         ndvi = pcr.min(ndvi, 0.999)
+        pcr.report(ndvi, self.outpath + "ndvi_before.map")
         #-in case of land use change
         if self.landUseChangeFLAG == 1:
             ndvi = self.conservation.land_use_change_dynamic(self, pcr, ndvi, self.LandUseOriginal, self.landUseChange, self.landUseChangeClasses)
+            print("hello")
         #-in case of vegetation cover
         if self.vegetationCoverFLAG == 1:
             ndvi_temp = pcr.ifthenelse(pcr.pcrand(self.VegetationCover > 0, self.Harvested_VC == 0), self.conservation.land_use_change_dynamic(self, pcr, ndvi, self.LandUse_VC, self.landUseChange_VC, self.landUseChangeClasses_VC), ndvi)
             ndvi = pcr.max(ndvi, ndvi_temp)
     except:
         ndvi = self.ndviOld
+    pcr.report(ndvi, self.outpath + "ndvi_after.map")
     self.ndviOld = ndvi
     #-Report ndvi
     self.reporting.reporting(self, pcr, 'NDVI', ndvi)

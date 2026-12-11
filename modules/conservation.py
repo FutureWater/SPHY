@@ -178,13 +178,21 @@ def land_use_change_init(self, pcr, np, config):
     #-apply land use change to land use map
     self.LandUse = pcr.ifthenelse(self.landUseChange > 0, self.landUseChange, self.LandUseOriginal)
 
+    #-in case a land use change NDVI table is provided
+    if config.get('CONSERVATION', 'landUseChangeTable') != "":
+        pcr.setglobaloption('matrixtable')
+        landuse_change_ndvi_table = self.inpath + config.get('CONSERVATION', 'landUseChangeTable')
+        self.landUseChangeNDVI = pcr.lookupscalar(landuse_change_ndvi_table, 1, self.landUseChange)
+        pcr.setglobaloption('columntable')
+
+        self.landUseChange = pcr.cover(self.landUseChangeNDVI, 0)
+
     #-determine the land use change classes
     self.landUseChangeClasses = np.unique(pcr.pcr2numpy(self.landUseChange, np.nan))
 
     #-remove nan and 0
     self.landUseChangeClasses = self.landUseChangeClasses[~np.isnan(self.landUseChangeClasses)]
-    self.landUseChangeClasses = self.landUseChangeClasses[self.landUseChangeClasses != 0] 
-
+    self.landUseChangeClasses = self.landUseChangeClasses[self.landUseChangeClasses != 0]
     
 #-dynamic processes for land use change
 def land_use_change_dynamic(self, pcr, map, landuse, landusechange, landusechangeclasses):
