@@ -71,20 +71,6 @@ def flowVelocity(self, pcr, waterDepth):
 
     return flowVelocity, hydraulicRadius
 
-#-Determine rill dimensions based on minimum and maximum rill size
-def rillDimensions(pcr, self):
-    #-Determine maximum accuflux on the hillslopes
-    rill = self.channelHillslope == 1
-    accufluxMax = pcr.areamaximum(pcr.accuflux(self.FlowDir, 1), rill)
-    
-    #-Determine fraction of accuflux with respect to maximum accuflux on hillslope
-    accufluxFraction = pcr.accuflux(self.FlowDir, 1) / accufluxMax
-
-    #-Determine rill width based on minimum and maximum rill size
-    rillWidth = self.minRillWidth + (self.maxRillWidth - self.minRillWidth) * accufluxFraction
-
-    return rillWidth
-
 #-Function to determine the number of rills per cell based on discharge
 def rillHydraulics(pcr, self, Q, manningRill):
     #-determine maximum flow area, maximum hydraulic radius and maximum discharge per cell for a single rill
@@ -197,7 +183,6 @@ def init(self, pcr, pcrm, config, np):
     self.input.input(self, config, pcr, 'channelHillslope', 'ROUTING', 'channelHillslope', 1)
     self.input.input(self, config, pcr, 'inundationThreshold', 'ROUTING', 'inundationThreshold', 0)
     self.input.input(self, config, pcr, 'kx_lat', 'ROUTING', 'kx_lat', 1) 
-    self.input.input(self, config, pcr, 'kx_base', 'ROUTING', 'kx_base', 1) 
     
     #-in case of a differentiation between channels and hillslopes
     if pcr.pcr2numpy(pcr.mapmaximum(self.channelHillslope), 1)[0, 0] == 2:

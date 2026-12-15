@@ -147,6 +147,9 @@ class sphy(pcrm.DynamicModel):
 		self.RootKsatFrac = config.getfloat('SOIL_CAL', 'RootKsatFrac')
 		self.input.input(self, config, pcr, 'Anisotropy', 'SOIL_CAL', 'Anisotropy', 1)
 
+		#-set ponds and reservoir flag to 0
+		self.PondsAndReservoirs = 0
+
 		#-read maps and parameters for conservation
 		if self.ConservationFLAG == 1:
 			#-import conservation module
@@ -165,7 +168,6 @@ class sphy(pcrm.DynamicModel):
 			self.changeOMFLAG = 0
 			self.changeBDFLAG = 0
 			self.pondsFLAG = 0
-			self.PondsAndReservoirs = 0
 			self.vegetationCoverFLAG = 0
 			self.landUseChangeFLAG = 0
 

@@ -121,6 +121,8 @@ def dynamic(self, pcr, pcrm, config, TotR, ETOpenWater, PrecipTot):
         tempvar = self.advanced_routing.ROUT(self, pcr, RunoffVolume, self.QRAold, Qout, self.StorRES)
         self.StorRES = tempvar[0]
         Q = tempvar[1]
+        #-Report discharge time series
+        self.reporting.reporting(self, pcr, 'QallRAtot', Q)
         Qin = tempvar[2]
         self.QRAold = Q
     else:
